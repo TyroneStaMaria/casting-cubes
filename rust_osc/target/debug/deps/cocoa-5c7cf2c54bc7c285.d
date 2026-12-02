@@ -1,0 +1,12 @@
+/Users/tyrone/Documents/dev/toio-setup/rust_osc/target/debug/deps/cocoa-5c7cf2c54bc7c285.d: /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/lib.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/appkit.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/base.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/foundation.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/quartzcore.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/macros.rs
+
+/Users/tyrone/Documents/dev/toio-setup/rust_osc/target/debug/deps/libcocoa-5c7cf2c54bc7c285.rlib: /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/lib.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/appkit.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/base.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/foundation.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/quartzcore.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/macros.rs
+
+/Users/tyrone/Documents/dev/toio-setup/rust_osc/target/debug/deps/libcocoa-5c7cf2c54bc7c285.rmeta: /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/lib.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/appkit.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/base.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/foundation.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/quartzcore.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/macros.rs
+
+/Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/lib.rs:
+/Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/appkit.rs:
+/Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/base.rs:
+/Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/foundation.rs:
+/Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/quartzcore.rs:
+/Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cocoa-0.24.0/src/macros.rs:

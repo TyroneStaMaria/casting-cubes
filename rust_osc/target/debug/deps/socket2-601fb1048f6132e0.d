@@ -1,0 +1,11 @@
+/Users/tyrone/Documents/dev/toio-setup/rust_osc/target/debug/deps/socket2-601fb1048f6132e0.d: /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/lib.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sockaddr.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/socket.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sockref.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sys/unix.rs
+
+/Users/tyrone/Documents/dev/toio-setup/rust_osc/target/debug/deps/libsocket2-601fb1048f6132e0.rlib: /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/lib.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sockaddr.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/socket.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sockref.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sys/unix.rs
+
+/Users/tyrone/Documents/dev/toio-setup/rust_osc/target/debug/deps/libsocket2-601fb1048f6132e0.rmeta: /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/lib.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sockaddr.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/socket.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sockref.rs /Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sys/unix.rs
+
+/Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/lib.rs:
+/Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sockaddr.rs:
+/Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/socket.rs:
+/Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sockref.rs:
+/Users/tyrone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.4.4/src/sys/unix.rs:
