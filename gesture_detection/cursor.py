@@ -20,15 +20,19 @@ MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/hand_landmarker/"
              "hand_landmarker/float16/1/hand_landmarker.task")
 
 
-def find_fingertip(landmarker, frame):
-    """Return the fingertip in normalized image coordinates, from the top left."""
+def find_hand(landmarker, frame):
+    """Return landmarks for one tracked hand."""
     timestamp_ms = monotonic_ns() // 1_000_000
     rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
     hands = landmarker.detect_for_video(image, timestamp_ms).hand_landmarks
-    if not hands:
+    return hands[0] if hands else None
+
+
+def fingertip(hand):
+    if hand is None:
         return None
-    tip = hands[0][INDEX_FINGER_TIP]
+    tip = hand[INDEX_FINGER_TIP]
     if 0 <= tip.x <= 1 and 0 <= tip.y <= 1:
         return np.array([tip.x, tip.y])
     return None
@@ -56,7 +60,7 @@ class CursorView:
         except cv2.error:
             ok, frame = False, None
         if not ok or frame is None or min(frame.shape[:2]) < 2:
-            self.preview.show(self.preview.frame)
+            self.camera_frame_lost()
             self.read_failures += 1
             if self.read_failures >= 3:
                 self.capture.release()
@@ -68,8 +72,11 @@ class CursorView:
             self.show_frame(frame)
         self.root.after(15, self.poll)
 
+    def camera_frame_lost(self):
+        self.preview.show(self.preview.frame)
+
     def show_frame(self, frame):
-        tip = find_fingertip(self.landmarker, frame)
+        tip = fingertip(find_hand(self.landmarker, frame))
         if tip is None:
             self.preview.show(frame)
             self.status.set(WAITING_FOR_HAND)
@@ -83,7 +90,7 @@ class CursorView:
         self.status.set(f"toio X {x:.1f}    Y {y:.1f}")
 
 
-def run_cursor():
+def run_cursor(*, select_and_move=False):
     path = Path(__file__).with_name("calibration.json")
     try:
         calibration = Calibration.load(path)
@@ -99,10 +106,10 @@ def run_cursor():
         num_hands=1,
     )
     with mp.tasks.vision.HandLandmarker.create_from_options(options) as landmarker:
-        run_preview(calibration, landmarker)
+        run_preview(calibration, landmarker, select_and_move)
 
 
-def run_preview(calibration, landmarker):
+def run_preview(calibration, landmarker, select_and_move):
     index = calibration.camera_index
     try:
         capture = open_camera(index)
@@ -113,7 +120,26 @@ def run_preview(calibration, landmarker):
             raise SystemExit(f"Could not open the saved camera at index {index}. "
                              "Make the phone camera available and try again.")
         root = tk.Tk()
-        CursorView(root, capture, calibration, landmarker)
-        root.mainloop()
+        if select_and_move:
+            from .select_and_move import GroupView
+            from toio_python import ToioProcessingApp
+
+            app = ToioProcessingApp()
+            try:
+                app.start()
+            except OSError as error:
+                raise SystemExit(f"Cannot listen for cubes on port {app.listen_port}. "
+                                 "Close the cube display and try again.") from error
+            try:
+                view = GroupView(root, capture, calibration, landmarker, app)
+                try:
+                    root.mainloop()
+                finally:
+                    view.gesture.clear()
+            finally:
+                app.stop()
+        else:
+            CursorView(root, capture, calibration, landmarker)
+            root.mainloop()
     finally:
         capture.release()
