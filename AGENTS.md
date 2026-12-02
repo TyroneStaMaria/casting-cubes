@@ -16,3 +16,5 @@
 | Set up and run the Rust OSC bridge | `README.md` |
 | Set up and run the Python app | `toio_python/README.md` |
 | Register toio IDs | `README_registering-toio-ids.md` |
+| Print ArUco markers, calibrate the camera with cube positions, or run the fingertip cursor | [Calibration guide](gesture_detection/CALIBRATION.md) |
+| Implement gesture selection or group movement | [Select and move plan](gesture_detection/SELECT_AND_MOVE.md) |
