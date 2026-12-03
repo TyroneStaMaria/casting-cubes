@@ -5,7 +5,7 @@ from tkinter import ttk
 
 import numpy as np
 
-from .calibration import CORNER_LABELS, Calibration
+from ..vision.calibration import CORNER_LABELS, Calibration
 from .preview import AMBER, CYAN, LABELS, Preview
 
 WINDOW = "#e8e0d3"

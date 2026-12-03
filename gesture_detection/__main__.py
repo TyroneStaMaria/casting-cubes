@@ -11,14 +11,14 @@ def main():
     args = parser.parse_args()
     if args.cursor or args.select_and_move:
         try:
-            from .cursor import run_cursor
+            from .interaction.live_tracking import run_tracking
         except ModuleNotFoundError as error:
             if error.name != "mediapipe":
                 raise
             parser.error("Install gesture_detection/requirements.txt to use live cursor mode.")
-        run_cursor(select_and_move=args.select_and_move)
+        run_tracking(select_and_move=args.select_and_move)
     else:
-        from .app import main as run_calibration
+        from .ui.calibration_window import main as run_calibration
 
         run_calibration()
 

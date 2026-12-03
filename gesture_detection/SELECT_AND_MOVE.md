@@ -7,7 +7,7 @@ The prototype already maps the index fingertip to mat coordinates. Each cube rep
 ## Gesture controls
 
 1. **Select the group.** Pinch your thumb and index finger together. Hold the pinch and trace around the cubes. The screen shows the lasso and a line from your fingertip back to the start. Release to select each cube whose center is inside the lasso or on its edge. The selected cubes light up and stay in place.
-2. **Move the group.** Pinch again and drag in the desired direction. The screen shows a target for each selected cube. Each target is the cube’s starting position plus the same drag distance and direction. This keeps the spacing between the target positions. Release the pinch to send the targets through the existing [cube controls](../toio_python/cube.py).
+2. **Move the group.** Pinch again and drag in the desired direction. The screen shows a target for each selected cube. Each target is the cube’s starting position plus the same drag distance and direction. This keeps the spacing between the target positions. Release the pinch to send the targets through the existing [cube controls](../robot/toio_python/cube.py).
 
 If any target falls outside the usable mat area, highlight it and let the user try the move again. If hand tracking stops during a drag, cancel that drag. A lost hand must never count as a release.
 

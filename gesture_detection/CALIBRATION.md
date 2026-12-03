@@ -21,7 +21,7 @@ gesture_detection/.venv/bin/python -m pip install -r gesture_detection/requireme
 
 Mount the phone so the camera can see the mat. Select the phone camera and click **Connect**. This method uses one cube and four printed grid crossings on the mat.
 
-Start the [Rust bridge](../README.md) and the [Python cube display](../toio_python/README.md). Keep the cube’s position readout visible beside the calibration window.
+Start the [Rust bridge](../robot/README.md) and the [Python cube display](../robot/toio_python/README.md). Keep the cube’s position readout visible beside the calibration window.
 
 1. Click **Mark cube positions…**. Choose a printed grid crossing near the top-left corner of the area where the cubes will move. Center one cube over that crossing and read its X and Y in the cube display.
 2. Lift the cube. Click the **same crossing** in the camera image. Enter the X and Y you just read and click **Keep mark**. The click records a point on the mat surface, even when the camera views the cube at an angle.
@@ -49,6 +49,18 @@ Show one hand and bring the index fingertip close to the mat surface. The window
 
 ## Reuse the mapping in code
 
-Load the local file with `Calibration.load(path)`. Pass image pixels at the saved frame size to `map_points`. The cursor scales its normalized fingertip position to that size before mapping. A change in crop or orientation requires a new calibration. See [calibration.py](calibration.py) and [cursor.py](cursor.py).
+Load the local file with `Calibration.load(path)`. Pass image pixels at the saved frame size to `map_points`. The cursor scales its normalized fingertip position to that size before mapping. A change in crop or orientation requires a new calibration. See [calibration.py](vision/calibration.py) and [cursor.py](ui/cursor.py).
 
 The loader accepts the original box-only format and the format with four measured coordinate pairs. Use the loader for both. The saved calibration and downloaded hand model are local files excluded from Git.
+
+
+## Source files
+
+| Task | Files |
+| --- | --- |
+| Change calibration controls | [Window actions](ui/calibration_window.py) and [widget layout](ui/calibration_layout.py) |
+| Change how the user records cube marks | [Reference marks](ui/reference_marks.py) |
+| Find cameras or open a camera | [Camera access](vision/camera.py) |
+| Change hand detection | [Hand tracking](vision/hand_tracking.py) |
+| Start a live tracking session | [Live tracking](interaction/live_tracking.py) |
+| Change cube selection or movement | [Select and move](interaction/select_and_move.py) |

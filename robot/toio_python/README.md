@@ -9,23 +9,14 @@ A standalone Python port of the `toio_processing` sketch.
 - Moves loop control, stdin commands, keybinds, and GUI interaction into separate controller and runner modules
 
 ## Run
-1. Install dependencies:
+Start the bridge with the [robot setup guide](../README.md). In a second terminal, run these commands from the repository root.
+
 ```bash
-python3 -m pip install -r requirements.txt
-```
-2. Start the OSC bridge in `rust_osc`.
-3. Run the Python app from this folder:
-```bash
-cd toio_python
-python3 main.py --gui --print-state
-# example: start random movement immediately
-python3 main.py --controller random-movement --startup-key 2
+python3 -m pip install -r robot/toio_python/requirements.txt
+python3 -m robot.toio_python --gui --print-state
 ```
 
-You can also run it as a package:
-```bash
-python3 -m toio_python --gui --print-state
-```
+To start random movement immediately, run `python3 -m robot.toio_python --controller random-movement --startup-key 2`. From inside `robot/toio_python/`, you can also run `python3 main.py --gui --print-state`.
 
 Optional flags:
 - `--controller`: choose `demo`, `control-bots`, `random-movement`, or `random-motorbasic`
@@ -50,7 +41,7 @@ Optional flags:
 
 ## Using it as a module
 ```python
-from toio_python import DemoController, ToioProcessingApp, ToioRunner
+from robot.toio_python import DemoController, ToioProcessingApp, ToioRunner
 
 app = ToioProcessingApp(n_cubes=2)
 runner = ToioRunner(app, DemoController(app))
@@ -74,7 +65,7 @@ positions without the mat.
 You can also select this entry point directly:
 
 ```bash
-python3 main.py --gui --controller random-motorbasic --cubes 1
+python3 -m robot.toio_python --gui --controller random-motorbasic --cubes 1
 # Press 2 to start, 3 or 4 to stop; add --startup-key 2 to start immediately.
 ```
 

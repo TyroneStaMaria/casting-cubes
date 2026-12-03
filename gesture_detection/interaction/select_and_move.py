@@ -3,7 +3,8 @@
 import cv2
 import numpy as np
 
-from .cursor import CursorView, find_hand, fingertip
+from ..ui.cursor import CursorView
+from ..vision.hand_tracking import find_hand, fingertip
 
 
 class GroupGesture:
@@ -57,22 +58,27 @@ class GroupGesture:
             self.starts = {i: (cube.x, cube.y) for i, cube in self.selected.items()}
 
         if gap < 0.50:
-            if not self.selected:
-                vertex = tuple(point)
-                if not self.lasso or self.lasso[-1] != vertex:
-                    self.lasso.append(vertex)
-                self.message = "Trace around the cubes. Release to select."
-                return
-            dx, dy = (round(value) for value in point - self.anchor)
-            self.targets = {i: (x + dx, y + dy) for i, (x, y) in self.starts.items()}
-            invalid = [str(i) for i, target in self.targets.items() if not self.inside(target)]
-            if invalid:
-                self.message = "Outside mat: cube " + ", ".join(invalid)
-            else:
-                self.message = "Release to move."
-            return
+            self.update_drag(point)
+        else:
+            self.finish_drag(active)
 
-        # Commit the last displayed positions. Opening the fingers can shift the tip.
+    def update_drag(self, point):
+        if not self.selected:
+            vertex = tuple(point)
+            if not self.lasso or self.lasso[-1] != vertex:
+                self.lasso.append(vertex)
+            self.message = "Trace around the cubes. Release to select."
+            return
+        dx, dy = (round(value) for value in point - self.anchor)
+        self.targets = {i: (x + dx, y + dy) for i, (x, y) in self.starts.items()}
+        invalid = [str(i) for i, target in self.targets.items() if not self.inside(target)]
+        if invalid:
+            self.message = "Outside mat: cube " + ", ".join(invalid)
+        else:
+            self.message = "Release to move."
+
+    def finish_drag(self, active):
+        # Use the last displayed position because opening the hand can shift the fingertip.
         if not self.selected:
             contour = np.asarray(self.lasso, dtype=np.float32)
             if len(contour) >= 3 and cv2.contourArea(cv2.convexHull(contour)) > 0:

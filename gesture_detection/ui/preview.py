@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageTk
 
-from .calibration import clockwise_convex
+from ..vision.calibration import clockwise_convex
 
 BACKGROUND = "#181614"
 AMBER = "#f59e0b"
